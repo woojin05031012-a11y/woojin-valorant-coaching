@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import { Analytics } from '@vercel/analytics/react'
 import './styles.css'
 
 // 기본 화면(/)은 3D 랜딩 페이지. /kage 도 같은 화면으로 열린다.
@@ -20,5 +21,6 @@ else view = <KageLanding />
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <Suspense fallback={null}>{view}</Suspense>
+    {path !== '/admin' && <Analytics />}
   </React.StrictMode>
 )
